@@ -1,0 +1,30 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Optional: run a linter or pre-check (uncomment if you want)
+      # - name: Install Node (for optional html checks)
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: '18'
+      # - name: Install html-validate
+      #   run: npm install -g html-validate
+      # - name: Run html-validate
+      #   run: html-validate ./ --ignore=node_modules
+
+      - name: Deploy to gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages        # the branch the action will push to
+          folder: '.'             # folder to publish (root of repo)
+          token: ${{ secrets.GITHUB_TOKEN }}
